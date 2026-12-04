@@ -1,0 +1,7 @@
+flowchart LR
+  C[Customer application] --> A[Application services]
+  V[Partner application] --> A
+  R[Courier application] --> A
+  S[Support and administration] --> A
+  A --> D[(Business records)]
+  A <--> P[External service providers]

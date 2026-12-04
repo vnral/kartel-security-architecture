@@ -1,0 +1,15 @@
+# Documentation-only publication allowlist.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!docs/
+!docs/architecture.md
+!docs/security-engineering.md
+!docs/engineering-decisions.md
+!docs/testing-and-reliability.md
+!docs/project-status.md
+!docs/ownership-and-research.md
+!diagrams/
+!diagrams/README.md
+!diagrams/system-context.mmd
