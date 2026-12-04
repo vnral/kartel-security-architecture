@@ -2,7 +2,7 @@
 
 Kartel is a proprietary commerce and local delivery platform that I independently designed and developed and license to an external business operator. I own my implementation and lead its architecture, security design, technical direction and continued development. I use AI-assisted development and take responsibility for review, integration and verification. Medusa and other third-party components remain subject to their own licenses.
 
-The customer, partner and courier applications have public iOS and Android listings. Merchant onboarding is underway ahead of commercial service launch. [Product status and store listings](docs/project-status.md)
+Kartel is focused on the Greek market. Customer, partner and courier apps have public App Store and Google Play listings. Listing visibility and download eligibility can vary by storefront and account region. Merchant onboarding is underway ahead of commercial service launch. [Product status and store listings](docs/project-status.md)
 
 ## Publication scope
 
