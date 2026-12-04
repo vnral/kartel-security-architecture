@@ -6,6 +6,17 @@ Authentication answers who is making a request. Authorization also considers the
 
 The reviewed implementation includes server-side policy and ownership controls. Selected existing unit tests exercise specific decisions; this publication does not claim exhaustive coverage of every interface or operational condition.
 
+The following is a conceptual reasoning model, not Kartel's literal request pipeline or internal policy specification:
+
+```mermaid
+flowchart LR
+  I[Verified identity] --> A[Authorization decision]
+  R[Relationship to the resource] --> A
+  C[Operation context] --> A
+  A --> P[Permitted action within policy]
+  A --> F[Refuse or defer]
+```
+
 ## Financial integrity
 
 Commercial state and external financial facts are different kinds of evidence. A redirect, notification or local state change alone does not establish a completed payment effect. Retries and ambiguous responses therefore require explicit reasoning about which facts authorize the next decision.

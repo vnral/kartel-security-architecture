@@ -1,5 +1,7 @@
 # Architecture overview
 
+This is the public architectural summary. Internal designs are more detailed; they are retained privately to protect client confidentiality and commercial know-how. The diagrams and descriptions here are intentionally conceptual.
+
 ## Product responsibilities
 
 Kartel coordinates local commerce and delivery across several actor groups:

@@ -4,6 +4,12 @@ Engineering decisions and security reasoning for a real commerce and local deliv
 
 Kartel is developed for an external client. Its iOS and Android applications have been released, and initial merchant onboarding is under way ahead of commercial service launch. This product status is supplied by the project owner; no live order volume, active-user figure or service-level result is claimed.
 
+## Publication scope
+
+**This is an intentionally abridged public case study.** It presents selected engineering decisions and conceptual diagrams while preserving the client's confidential information, intellectual property and commercial know-how. The full architecture, implementation, detailed business rules, internal security reviews and operational documentation remain private.
+
+The level of detail published here is a disclosure boundary, not the full scope of the implemented system. The material is intended to demonstrate engineering judgment without providing a reconstruction specification for the commercial product.
+
 ## The engineering challenge
 
 A delivery order connects customer intent, merchant operations, physical custody and financial outcomes. Each participant has a different authority over the same business process. The design challenge is to keep those responsibilities consistent when requests are retried, devices disconnect or external services respond ambiguously.
