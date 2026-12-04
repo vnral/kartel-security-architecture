@@ -1,21 +1,11 @@
-# Project status
+# Product and distribution status
 
-Status reviewed: **4 December 2026**.
+As of 4 December 2026, Kartel is in merchant onboarding before commercial service launch. Mobile distribution and commercial operation are separate milestones.
 
-## Current product stage
+| Application | Apple App Store | Google Play |
+|---|---|---|
+| Kartel Delivery Rethymno | [Customer app](https://apps.apple.com/gr/app/kartel-delivery-rethymno/id6828526368) | [Customer app](https://play.google.com/store/apps/details?id=gr.kartelapp.customer&hl=en&gl=GR) |
+| Kartel Partner | [Merchant app](https://apps.apple.com/gr/app/kartel-partner/id6828526768) | [Merchant app](https://play.google.com/store/apps/details?id=gr.kartelapp.vendor&hl=en&gl=GR) |
+| Kartel Courier | [Courier app](https://apps.apple.com/gr/app/kartel-courier/id6828527268) | [Courier app](https://play.google.com/store/apps/details?id=gr.kartelapp.courier&hl=en&gl=GR) |
 
-The project owner confirms that Kartel's iOS and Android applications have been released. Customer, partner, courier, support and central administration workflows have been tested by the project team. Initial merchant onboarding is in progress before commercial service launch.
-
-Application distribution, tested workflows and a commercially operating service are distinct milestones. No live commercial order volume, merchant count or active-user figure is published here. Store listings and the current remote runtime were not independently revalidated during the focused local review.
-
-## Evidence categories
-
-| Category | Status |
-|---|---|
-| Reviewed implementation | Client applications and modular backend with commerce, delivery and security-related responsibilities |
-| Focused local verification | 5 existing unit suites; 248 tests passed |
-| Owner-reported product status | Mobile applications released; application workflows tested; merchant onboarding in progress |
-| Pending commercial milestone | Commercial service launch after initial onboarding |
-| Research direction | Proposed bounded security study; no completed research result or deployed AI-security capability claimed |
-
-This repository is a selected public account. It is not a complete feature inventory, operational readiness report or product roadmap. Internal implementation detail and release records remain private.
+The listed applications were matched to the production application identifiers using the Greek storefronts. Support and central administration are web surfaces. The project owner reports functional testing of customer, merchant, courier, support and administration workflows. Verification of the controlled unit suites is described separately in [Testing and reliability](testing-and-reliability.md).

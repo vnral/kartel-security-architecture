@@ -10,6 +10,11 @@
 !docs/testing-and-reliability.md
 !docs/project-status.md
 !docs/ownership-and-research.md
+!docs/authorization-case-study.md
+!docs/financial-integrity-case-study.md
+!docs/dispatch-consistency-case-study.md
+!docs/threat-model.md
 !diagrams/
 !diagrams/README.md
 !diagrams/system-context.mmd
+!diagrams/logical-architecture.mmd

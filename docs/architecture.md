@@ -1,38 +1,58 @@
-# Architecture overview
+# Logical architecture
 
-This is the public architectural summary. Internal designs are more detailed; they are retained privately to protect client confidentiality and commercial know-how. The diagrams and descriptions here are intentionally conceptual.
+Kartel uses a TypeScript and Node.js backend organized as a modular application. Medusa supplies commerce primitives such as carts, orders and payment workflows. Custom modules connect those primitives to merchant operations, dispatch, support and financial policy. React-based applications use web or Capacitor runtimes appropriate to their users. A shared client layer offers typed contracts and common application behavior for selected interactions.
 
-## Product responsibilities
+## Containers and responsibilities
 
-Kartel coordinates local commerce and delivery across several actor groups:
+~~~mermaid
 
-| Surface | Responsibility |
+flowchart LR
+  subgraph Clients["Client trust boundary"]
+    C["Customer application"]
+    M["Merchant application"]
+    R["Courier application"]
+    S["Support and administration"]
+  end
+  subgraph Platform["Kartel application boundary"]
+    A["Backend API"]
+    I["Authentication and scoped authorization"]
+    O["Medusa commerce and ordering"]
+    D["Delivery and dispatch"]
+    W["Payment workflows"]
+    N["Realtime and notification coordination"]
+    A --> I
+    I --> O & D & W
+    O --> D & W
+    O & D --> N
+  end
+  C & M & R & S --> A
+  O & D & W --> P[("PostgreSQL: business state")]
+  N --> Q[("Redis: coordination")]
+  W <--> E["External payment provider"]
+  N --> F["Push and notification services"]
+  N -. "Realtime signals" .-> Clients
+~~~
+
+The diagram shows logical relationships. The authorization box represents decisions across API middleware and domain operations. The persistence and provider edges reflect categories of responsibility.
+
+| Area | Responsibility |
 |---|---|
-| Customer | Browse merchants and products, place an order, follow its progress and request support |
-| Partner | Manage store operations and respond to customer orders |
-| Courier | Participate in delivery work and report progress |
-| Support and administration | Oversee operations, handle exceptions and govern platform configuration |
+| Customer and merchant apps | Ordering and merchant fulfillment within their own business scope |
+| Courier app | Delivery offers, assignment and progress with mobile lifecycle constraints |
+| Support and administration | Operational actions that need separate authority and traceability |
+| Backend API and policy | Resolve authenticated actor, business relationship and requested operation before reading or mutating state |
+| Commerce and dispatch | Maintain order and assignment decisions. Reconcile reconnecting clients against persisted state |
+| Payment workflows | Preserve accepted checkout context and correlate external evidence with local decisions |
+| PostgreSQL | Authoritative business and workflow state, with local transactions for guarded mutations |
+| Redis, realtime and notifications | Coordination and delivery of change signals that can be delayed or lost |
+| External services | Payment operations and push delivery across separately failing boundaries |
 
-These are product responsibilities rather than a permission matrix. Access to a screen does not imply unrestricted authority over its underlying resources.
+## Why a modular application
 
-## Backend and client structure
-
-The reviewed backend is a modular monolith built around Medusa commerce capabilities and custom business domains. This supports a coherent development and release process while keeping responsibilities explicit. A module boundary does not provide the process isolation of an independently deployed service.
-
-Web and native clients address different user needs while sharing business interfaces. Shared types and contracts reduce interpretation drift, but runtime validation and authorization remain server responsibilities. Mobile lifecycle and connectivity differences require dedicated verification.
-
-The [context diagram](../diagrams/README.md) deliberately shows only the principal actors, application services, business records and external dependencies. It is not a physical infrastructure map.
+A single application gives commerce, dispatch and payment policy a manageable place to coordinate local decisions. Modules express ownership of behavior and help isolate changes. Separate services could give stronger runtime isolation or independent scaling, at the cost of more identity, consistency and operational boundaries. Shared runtime and persistence increase the impact of a failure, so boundaries still need explicit review.
 
 ## Consistency across boundaries
 
-The central architectural distinction is between a user's request, an authorized business transition and an external effect. They may occur at different times and have different failure modes. Treating every successful screen interaction as a completed business outcome would hide these differences.
+Database transactions protect local changes. External payment effects require evidence and recovery because the provider commits independently. Notification and realtime messages tell clients when to refresh. Persisted state remains authoritative when devices resume, a message arrives late or a request is repeated.
 
-Persisted business records support a coherent view across clients. Real-time updates improve responsiveness, but clients must be able to recover after interruption. External providers form separate trust boundaries whose outcomes need interpretation rather than assumption.
-
-## Engineering trade-offs
-
-Reusing commerce primitives reduces foundational implementation work, while creating responsibility for understanding inherited behavior. A modular monolith avoids some early distributed-system costs, while concentrating runtime privileges and coupling parts of the release process.
-
-Stronger server-side checks improve consistency but can introduce dependency and availability costs. The design discussion therefore considers both invalid acceptance and refusal of legitimate work.
-
-Infrastructure layout, service addresses, internal schemas, endpoints, domain transition tables and provider procedures are retained in private engineering documentation. Their omission here does not imply that they are absent from the implementation.
+[Detailed decisions](engineering-decisions.md) · [Security engineering](security-engineering.md)

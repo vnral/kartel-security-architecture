@@ -1,19 +1,21 @@
 # Testing and reliability
 
-## Focused verification
+Five existing TypeScript unit suites passed on 4 December 2026 using Node.js 24.19.0, Jest and SWC. The standalone runner exercised controlled dependencies without starting the application or invoking live providers.
 
-On 4 December 2026, **5 selected existing unit suites passed, comprising 248 tests**. The execution used Node.js 24.19.0 and installed Jest/SWC tooling through a separate runner and output/cache directory, without booting the application or invoking live providers.
+| Suite | Tests passed | Selected scope |
+|---|---:|---|
+| Platform context | 30 | Resolve the configured context and reject invalid or ambiguous prerequisites |
+| Merchant route policy | 171 | Allow and deny selected capabilities for different merchant roles |
+| Customer order ownership | 15 | Permit matching ownership and reject unrelated resources or missing context |
+| Checkout context | 14 | Validate consistent server-side checkout context and reject invalid input |
+| Financial capture verification | 18 | Distinguish evidence supporting an outcome from unresolved or inconsistent evidence |
+| **Total** | **248** | **Five selected unit suites** |
 
-The selection covered configuration/context resolution, actor policy, customer resource ownership, checkout-context validation and controlled financial-outcome decisions. These are bounded checks with controlled dependencies. They do not establish all-route authorization, provider certification or complete end-to-end behavior.
+## Evidence by test level
 
-Exact test selection, source hashes and logs are retained privately. The commercial tests are not redistributed. The published documentation is independently readable, but does not reproduce those private tests.
+- **Unit.** The table records the checks executed for this case study. Negative cases exercise missing context, unrelated ownership and denied capabilities.
+- **Integration.** Transaction races, database behavior, provider callbacks and ambiguous outcomes need coordinated integration evidence. The selected unit run covers controlled decisions within those workflows.
+- **Functional.** The project owner reports testing the customer, merchant, courier, support and central administration workflows.
+- **End to end.** A release assessment needs the exact revision, representative identities and devices, approved integrations and failure cases. Examples include an interrupted checkout and a courier reconnecting after another actor claims a delivery.
 
-## Wider project status
-
-The project owner reports that customer, partner, courier, support and central administration workflows have been tested and that iOS/Android applications have been released. This current product status was supplied on 4 December 2026; those journeys and public store listings were not independently rerun or verified during the focused local review.
-
-## Reliability evidence
-
-Unit tests are useful for deterministic decisions, while device behavior, concurrency, process interruption and external integrations require other forms of evidence. A release assessment needs the relevant revision, environment, dependencies and unresolved conditions.
-
-Historical test reports cannot be silently counted as current acceptance. No throughput, uptime, coverage percentage, live transaction figure or complete security-assurance result is published here.
+Private selection, source hashes and run output substantiate the counts. Public readers can inspect the stated scope without access to the proprietary tests or commercial environment.

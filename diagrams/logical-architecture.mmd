@@ -1,0 +1,26 @@
+
+flowchart LR
+  subgraph Clients["Client trust boundary"]
+    C["Customer application"]
+    M["Merchant application"]
+    R["Courier application"]
+    S["Support and administration"]
+  end
+  subgraph Platform["Kartel application boundary"]
+    A["Backend API"]
+    I["Authentication and scoped authorization"]
+    O["Medusa commerce and ordering"]
+    D["Delivery and dispatch"]
+    W["Payment workflows"]
+    N["Realtime and notification coordination"]
+    A --> I
+    I --> O & D & W
+    O --> D & W
+    O & D --> N
+  end
+  C & M & R & S --> A
+  O & D & W --> P[("PostgreSQL: business state")]
+  N --> Q[("Redis: coordination")]
+  W <--> E["External payment provider"]
+  N --> F["Push and notification services"]
+  N -. "Realtime signals" .-> Clients

@@ -1,15 +1,7 @@
-# System context
+# Architecture diagrams
 
-This diagram explains product responsibilities at a conceptual level. It does not specify deployed services, network topology, API routes, financial protocols or complete internal workflows.
+- [System context source](system-context.mmd) is rendered in the [case study introduction](../README.md).
+- [Logical architecture source](logical-architecture.mmd) is rendered in the [architecture overview](../docs/architecture.md).
+- The [security engineering notes](../docs/security-engineering.md) include a conceptual authorization diagram.
 
-```mermaid
-flowchart LR
-  C[Customer application] --> A[Application services]
-  V[Partner application] --> A
-  R[Courier application] --> A
-  S[Support and administration] --> A
-  A --> D[(Business records)]
-  A <--> P[External service providers]
-```
-
-[Mermaid source](system-context.mmd)
+These sources describe actors and technical responsibilities at the public disclosure boundary.
