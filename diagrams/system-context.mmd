@@ -1,7 +1,8 @@
 flowchart LR
-  C["Customer"] --> K["Kartel commerce and delivery platform"]
-  M["Merchant staff"] --> K
-  R["Courier"] --> K
-  S["Support and administration"] --> K
+  C["Kartel Customer App"] --> K["Kartel commerce and delivery platform"]
+  M["Kartel Partner App"] --> K
+  R["Kartel Courier App"] --> K
+  S["Kartel Support Web Application"] --> K
+  H["Central Medusa Admin Panel"] --> K
   K <-->|"Financial evidence and operations"| P["External payment provider"]
   K -->|"Notification delivery"| N["Push notification services"]

@@ -6,12 +6,15 @@ Kartel uses a TypeScript and Node.js backend organized as a modular application.
 
 ~~~mermaid
 
-flowchart LR
-  subgraph Clients["Client trust boundary"]
-    C["Customer application"]
-    M["Merchant application"]
-    R["Courier application"]
-    S["Support and administration"]
+flowchart TB
+  subgraph Clients["Customer and business clients"]
+    C["Kartel Customer App"]
+    M["Kartel Partner App"]
+    R["Kartel Courier App"]
+  end
+  subgraph Staff["Staff web applications"]
+    S["Kartel Support Web Application"]
+    H["Central Medusa Admin Panel"]
   end
   subgraph Platform["Kartel application boundary"]
     A["Backend API"]
@@ -25,21 +28,27 @@ flowchart LR
     O --> D & W
     O & D --> N
   end
-  C & M & R & S --> A
+  C & M & R --> A
+  S -->|"Operational workflows"| A
+  H -->|"Privileged administration"| A
   O & D & W --> P[("PostgreSQL: business state")]
   N --> Q[("Redis: coordination")]
   W <--> E["External payment provider"]
   N --> F["Push and notification services"]
-  N -. "Realtime signals" .-> Clients
 ~~~
 
-The diagram shows logical relationships. The authorization box represents decisions across API middleware and domain operations. The persistence and provider edges reflect categories of responsibility.
+The diagram shows logical relationships across a shared backend. API middleware verifies identity and current access. Domain operations apply resource and workflow checks before selected reads and changes. Customer access follows order ownership, partner access follows store membership and permissions, and courier actions follow offer eligibility and assignment. [All five applications and their users](../README.md#applications-at-a-glance)
+
+## Support and platform administration
+
+**Kartel Support Web Application.** A custom operations console for ticket handling, order and fleet monitoring, manual courier assignment, cash custody and order-related financial cases. The backend validates the support session and current staff authority. Selected delivery interventions check the persisted state before applying a change and record it against the acting operator.
+
+**Central Medusa Admin Panel.** The [Medusa Admin dashboard](https://docs.medusajs.com/learn/fundamentals/admin) supplies standard product, order and customer management views and staff sign-in. Kartel adds pages and widgets for merchant onboarding and lifecycle decisions, staff role management, order investigation, payment recovery, reconciliation and audit review. Kartel's server-side role checks restrict the human Admin surface to privileged platform staff and apply operation-specific guards to selected native and custom actions.
+
+The two staff applications act on shared records with different authority. Support can handle operational issues, while merchant approval and staff role changes require privileged administration. Selected sensitive changes require step-up verification. Selected financial actions separate the requester from the approver. Audit records associate covered operations and customer-data reads with a staff actor. Customer-read audit metadata excludes search values.
 
 | Area | Responsibility |
 |---|---|
-| Customer and merchant apps | Ordering and merchant fulfillment within their own business scope |
-| Courier app | Delivery offers, assignment and progress with mobile lifecycle constraints |
-| Support and administration | Operational actions that need separate authority and traceability |
 | Backend API and policy | Resolve authenticated actor, business relationship and requested operation before reading or mutating state |
 | Commerce and dispatch | Maintain order and assignment decisions. Reconcile reconnecting clients against persisted state |
 | Payment workflows | Preserve accepted checkout context and correlate external evidence with local decisions |

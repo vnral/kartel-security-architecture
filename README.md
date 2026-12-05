@@ -2,22 +2,33 @@
 
 Kartel is a proprietary commerce and local delivery platform that I independently designed and developed and license to an external business operator. I own my implementation and lead its architecture, security design, technical direction and continued development. I use AI-assisted development and take responsibility for review, integration and verification. Medusa and other third-party components remain subject to their own licenses.
 
-Kartel is focused on the Greek market. Customer, partner and courier apps have public App Store and Google Play listings. Listing visibility and download eligibility can vary by storefront and account region. Merchant onboarding is underway ahead of commercial service launch. [Product status and store listings](docs/project-status.md)
-
 ## Publication scope
 
 **This is an intentionally abridged public case study.** It presents the logical design, engineering decisions and verification evidence. The proprietary implementation, internal configuration, operational controls and detailed commercial rules remain private.
 
+## Applications at a glance
+
+| Application | Intended users | Primary responsibilities | Access boundary |
+|---|---|---|---|
+| Kartel Customer App | Customers | Browse merchants, place orders and track delivery | Customer account and order ownership |
+| Kartel Partner App | Merchant owners and staff | Manage their store and fulfill orders | Store membership and role-based permissions |
+| Kartel Courier App | Couriers | Claim eligible offers, collect orders and record delivery progress | Courier identity, offer eligibility and assignment |
+| Kartel Support Web Application | Support and dispatch operators | Handle support tickets, monitor orders and manually assign couriers when authorized | Staff session and permission for the operation |
+| Central Medusa Admin Panel | Authorized platform administrators | Approve merchant onboarding, manage staff and review financial exceptions | Medusa staff sign-in with Kartel's privileged access checks |
+
+Kartel is focused on the Greek market. Customer, partner and courier apps have public App Store and Google Play listings. Listing visibility and download eligibility can vary by storefront and account region. Merchant onboarding is underway ahead of commercial service launch. [Product status and store listings](docs/project-status.md)
+
 ## System context
 
-The platform coordinates ordering, merchant operations, dispatch and support. Each party has a distinct relationship to the same order. External providers contribute financial evidence and notification delivery.
+The five applications use a shared backend. It checks each actor's authority over the requested operation and record. External providers contribute financial evidence and notification delivery.
 
 ~~~mermaid
 flowchart LR
-  C["Customer"] --> K["Kartel commerce and delivery platform"]
-  M["Merchant staff"] --> K
-  R["Courier"] --> K
-  S["Support and administration"] --> K
+  C["Kartel Customer App"] --> K["Kartel commerce and delivery platform"]
+  M["Kartel Partner App"] --> K
+  R["Kartel Courier App"] --> K
+  S["Kartel Support Web Application"] --> K
+  H["Central Medusa Admin Panel"] --> K
   K <-->|"Financial evidence and operations"| P["External payment provider"]
   K -->|"Notification delivery"| N["Push notification services"]
 ~~~

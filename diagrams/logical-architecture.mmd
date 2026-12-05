@@ -1,10 +1,13 @@
 
-flowchart LR
-  subgraph Clients["Client trust boundary"]
-    C["Customer application"]
-    M["Merchant application"]
-    R["Courier application"]
-    S["Support and administration"]
+flowchart TB
+  subgraph Clients["Customer and business clients"]
+    C["Kartel Customer App"]
+    M["Kartel Partner App"]
+    R["Kartel Courier App"]
+  end
+  subgraph Staff["Staff web applications"]
+    S["Kartel Support Web Application"]
+    H["Central Medusa Admin Panel"]
   end
   subgraph Platform["Kartel application boundary"]
     A["Backend API"]
@@ -18,9 +21,10 @@ flowchart LR
     O --> D & W
     O & D --> N
   end
-  C & M & R & S --> A
+  C & M & R --> A
+  S -->|"Operational workflows"| A
+  H -->|"Privileged administration"| A
   O & D & W --> P[("PostgreSQL: business state")]
   N --> Q[("Redis: coordination")]
   W <--> E["External payment provider"]
   N --> F["Push and notification services"]
-  N -. "Realtime signals" .-> Clients
