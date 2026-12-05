@@ -17,11 +17,17 @@ flowchart LR
   A --> F[Refuse or defer]
 ```
 
+## Protect workflow transitions at the API boundary
+
+Selected backend handlers validate incoming data against shared runtime schemas. Resource policy separately checks who may act, and domain code checks whether the current state permits the transition. A courier's valid claim request still depends on eligibility and the persisted assignment state. Selected staff actions require step-up verification or approval by a separate actor, and covered operations leave a record tied to the acting staff member. [Architecture and staff boundaries](architecture.md#support-and-platform-administration)
+
 ## Financial integrity
 
 Commercial state and external financial facts are different kinds of evidence. A redirect, notification or local state change alone does not establish a completed payment effect. Retries and ambiguous responses therefore require explicit reasoning about which facts authorize the next decision.
 
 Database transactions, idempotency and recovery address different problems. A local transaction cannot undo an effect performed by an independent provider. These are general security and reliability principles; detailed payment procedures and business policy remain private.
+
+Kartel's recovery and reconciliation paths make it possible to review unresolved outcomes separately from normal checkout. The selected verification suites cover policy, ownership, checkout context and controlled financial decisions. [Workflow implementation](workflows-and-reliability.md#payment-recovery-and-reconciliation) · [Verification scope](testing-and-reliability.md)
 
 ## Threat-modeling approach
 

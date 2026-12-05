@@ -26,6 +26,10 @@ The decisions below explain the reviewed architecture at a level appropriate for
 
 **Cost:** policy becomes more complex than checking a role label. It needs understandable rules and meaningful verification, including legitimate-user behavior.
 
+## Share contracts across independently released clients
+
+The client layer and selected server handlers use common definitions so a contract change can be reviewed centrally. Mobile builds still reach users on separate release schedules. Changing a shared schema therefore requires considering compatibility with installed versions and keeping server-side validation in place. [Application and release boundaries](workflows-and-reliability.md#delivery-of-software-changes)
+
 ## Preserve uncertainty across external boundaries
 
 **Choice:** distinguish an external outcome supported by evidence from an outcome that remains unresolved.

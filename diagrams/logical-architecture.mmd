@@ -12,19 +12,21 @@ flowchart TB
   subgraph Platform["Kartel application boundary"]
     A["Backend API"]
     I["Authentication and scoped authorization"]
-    O["Medusa commerce and ordering"]
+    O["Order workflows over Medusa"]
     D["Delivery and dispatch"]
-    W["Payment workflows"]
+    W["Payments and recovery"]
+    B["Event subscribers and scheduled work"]
     N["Realtime and notification coordination"]
     A --> I
     I --> O & D & W
     O --> D & W
-    O & D --> N
+    O & D --> B
+    B --> D & W & N
   end
   C & M & R --> A
   S -->|"Operational workflows"| A
   H -->|"Privileged administration"| A
   O & D & W --> P[("PostgreSQL: business state")]
-  N --> Q[("Redis: coordination")]
+  B --> Q[("Redis: coordination")]
   W <--> E["External payment provider"]
   N --> F["Push and notification services"]

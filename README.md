@@ -1,6 +1,8 @@
-# Kartel Security Architecture
+# Kartel — System & Security Architecture
 
 Kartel is a proprietary commerce and local delivery platform that I independently designed and developed and license to an external business operator. I own my implementation and lead its architecture, security design, technical direction and continued development. I use AI-assisted development and take responsibility for review, integration and verification. Medusa and other third-party components remain subject to their own licenses.
+
+Five applications share a modular backend that extends Medusa commerce with merchant operations, courier dispatch, staff tools and payment reconciliation. The design integrates resource-level authorization, guarded state changes and recovery from interrupted workflows.
 
 ## Publication scope
 
@@ -33,7 +35,7 @@ flowchart LR
   K -->|"Notification delivery"| N["Push notification services"]
 ~~~
 
-[Logical architecture and trust boundaries](docs/architecture.md) · [Selected threat model](docs/threat-model.md)
+[Logical architecture](docs/architecture.md) · [Workflows and reliability](docs/workflows-and-reliability.md) · [Security engineering](docs/security-engineering.md) · [Selected threat model](docs/threat-model.md)
 
 ## Engineering case studies
 
@@ -48,6 +50,5 @@ flowchart LR
 Five selected existing unit suites passed **248 tests**. They exercise platform context, merchant policy, customer order ownership, checkout context and controlled financial verification. [Suite breakdown and verification scope](docs/testing-and-reliability.md)
 
 - [Engineering decisions](docs/engineering-decisions.md)
-- [Security engineering](docs/security-engineering.md)
 - [Ownership and research](docs/ownership-and-research.md)
 - [Diagram sources](diagrams/README.md)
